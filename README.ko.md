@@ -12,6 +12,8 @@ SourceLedger는 출처를 탐색하고 상품 가격과 원문·근거를 보존
 
 원시 또는 정적 HTML 가격은 보존하지만 렌더링된 화면 표시 근거가 있기 전에는 비교하지 않습니다. 구조화 파일과 문서 기록은 해당 record 근거를 사용합니다. Source Evidence는 보존 콘텐츠와 캡처된 경우 스크린샷·수집 receipt를 연결합니다.
 
+현재 소스 버전은 1.0.1입니다. `main`은 최신 [릴리스](https://github.com/kindsusu/SourceLedger/releases)보다 앞설 수 있습니다. 예를 들어 승인자·사유·만료일을 적는 `robots.txt` 예외는 v1.0.1 릴리스 이후 기능입니다.
+
 ## 동작 구조
 
 동적 수집 규칙·인증 프로필·SQLite 문제 원장 사용법은 [수집 한계와 재처리 관리](docs/LIMITATION_MANAGEMENT.ko.md)를 참고하세요. 검증 결과와 남은 범위는 [구현 검토](docs/LIMITATION_IMPLEMENTATION_REVIEW.ko.md)에 기록했습니다.
@@ -59,7 +61,7 @@ launcher는 위치 기준으로 프로젝트 `.venv`를 사용하므로 Windows�
 
 ### 브라우저 UI
 
-0.5에서는 브라우저 UI를 기본 로컬 시작점으로 사용합니다. 화면은 다섯 영역으로 구성됩니다.
+브라우저 UI를 기본 로컬 시작점으로 사용합니다. 화면은 다섯 영역으로 구성됩니다.
 
 상단의 **언어** 선택기에서 **English**, **한국어**, **日本語**를 고를 수 있습니다(영어에서는 **Language**, 일본어에서는 **言語**). 기본값은 영어이며 선택한 언어는 해당 로컬 UI origin의 브라우저 `localStorage`에 저장됩니다. 새로고침 없이 화면 레이블·상태 문구·날짜 표시 형식만 바뀌고, 입력값과 체크박스 선택은 유지됩니다. 저장된 출처 내용과 증거, 가격, 모델 ID, MCP 설정, 연구 워크스페이스 언어, 보고서 데이터는 번역하거나 변경하지 않습니다. 전환 과정에서 AI 번역이나 외부 호출도 없습니다.
 
@@ -135,7 +137,7 @@ $batch = .\source-ledger.cmd run --config examples/demo.json --max-tasks 1 | Con
 
 ### 범위가 정해진 연구 실행
 
-0.3에서 선택적 SearXNG 키워드 검색, 원문 기반 선택자 제안, 진행 저장·재개가 가능한 실행 제어기를 추가했습니다. 초기 설정 후 출처와 식별자를 등록하고 실행합니다.
+SourceLedger는 선택적 SearXNG 키워드 검색, 원문 기반 선택자 제안, 진행 저장·재개가 가능한 실행 제어기도 제공합니다. 초기 설정 후 출처와 식별자를 등록하고 실행합니다.
 
 ```powershell
 .\source-ledger.cmd product-set --identifier model=YOUR_EXACT_MODEL
@@ -229,7 +231,7 @@ XLSX 보고서는 렌탈 관측이 있는 실행에만 **Rental Quotes** 시트�
 
 ## 로컬 AI 도구 연결
 
-0.4에서 Codex, Claude Code, Claude Desktop용 로컬 stdio MCP 연결을 추가했습니다. 클라이언트별 검토 가능한 설정을 만들고, 명시적으로 요청한 경우에만 안전하게 설정을 병합하며, 독립 worker가 대기 작업을 실행합니다. 시작 명령은 다음과 같습니다.
+Codex, Claude Code, Claude Desktop용 로컬 stdio MCP 연결을 제공합니다. 클라이언트별 검토 가능한 설정을 만들고, 명시적으로 요청한 경우에만 안전하게 설정을 병합하며, 독립 worker가 대기 작업을 실행합니다. 시작 명령은 다음과 같습니다.
 
 ```powershell
 .\setup.cmd --mcp --browser
@@ -299,3 +301,7 @@ MCP 실행 설정으로 브라우저 재사용과 브라우저 동시성 2개를
 ## 호스트별 브라우저 User-Agent
 
 작업 폴더의 `.sourceledger/request-profile.json`에 예를 들어 `{"hosts":["shop.example.test"],"override_disallow_hosts":[]}`를 저장하면 해당 호스트의 페이지와 robots 요청에만 일반 데스크톱 Chrome UA를 사용합니다. 기본 대상은 없으며 리디렉션마다 정확한 호스트를 다시 확인합니다. 읽힌 `Disallow`를 예외로 처리하려면 `override_disallow_hosts`에 승인자·사유·만료일을 함께 적은 항목을 넣습니다: `{"host":"shop.example.test","approved_by":"이름","reason":"사유","expires":"2026-12-31"}`. 예외는 `expires` 날짜까지 적용됩니다. 필드가 빠졌거나, 값이 비었거나, 날짜를 읽을 수 없거나, 날짜가 지났거나, 호스트 이름만 적은 항목은 적용하지 않고 robots.txt를 다시 따릅니다. 빈 배열이면 기존 차단을 유지하고, 예외를 켜도 접근 오류·도메인·주소·속도 제한은 유지합니다. 설정 우선순위와 선택 가능한 브라우저는 [영문 안내](README.md#per-host-browser-user-agent)를 참고하세요.
+
+## 라이선스
+
+MIT — [LICENSE](LICENSE). `docs/architecture/`에 포함된 외부 자료는 각자의 고지와 라이선스를 따릅니다.
