@@ -12,6 +12,8 @@ Each collection records the source URL, UTC timestamp, raw fields, CSS/JSON/tabl
 
 Raw or static HTML prices remain preserved, but are not comparable until rendered display evidence is available. Structured files and document records use their record evidence instead. Source Evidence links retained content and, when captured, screenshots and collection receipts.
 
+The current source version is 1.0.1. `main` can be ahead of the latest [release](https://github.com/kindsusu/SourceLedger/releases); for example, the approved and expiring `robots.txt` exception described under [Per-host browser User-Agent](#per-host-browser-user-agent) is newer than the v1.0.1 release.
+
 ## How it works
 
 See [collection limits and recovery](docs/LIMITATION_MANAGEMENT.md) for reviewed dynamic recipes, authorized browser profiles, and the SQLite issue ledger. [Implementation review](docs/LIMITATION_IMPLEMENTATION_REVIEW.md) records validation and remaining boundaries.
@@ -59,7 +61,7 @@ The core installation is enough for the UI and local-file workflows. Install opt
 
 ### Browser UI
 
-The browser UI is the primary local starting point in 0.5. It provides five areas:
+The browser UI is the primary local starting point. It provides five areas:
 
 Choose **English**, **한국어**, or **日本語** from the top-bar **Language** selector (shown as **언어** in Korean and **言語** in Japanese). English is the default; your choice is saved in browser `localStorage` for this local UI origin. Switching language updates labels, status text, and date formatting without reloading or clearing form inputs and checkbox selections. It does not translate stored source content or evidence, prices, model IDs, MCP configuration, research-workspace locale, or report data, and it makes no AI translation or external calls.
 
@@ -135,7 +137,7 @@ The research workspace supports one product lead; collection configurations supp
 
 ### Bounded research execution
 
-Version 0.3 added optional SearXNG keyword search, source-backed selector proposals, and a checkpointed controller. After setup, register authorized URLs and exact identifiers, then run:
+SourceLedger also has optional SearXNG keyword search, source-backed selector proposals, and a checkpointed controller. After setup, register authorized URLs and exact identifiers, then run:
 
 ```powershell
 .\source-ledger.cmd product-set --identifier model=YOUR_EXACT_MODEL
@@ -229,7 +231,7 @@ Without `--samples`, verification checks source consistency only. A receipt is a
 
 ## Local assistant connections
 
-Version 0.4 adds a local stdio MCP connector for Codex, Claude Code, and
+SourceLedger includes a local stdio MCP connector for Codex, Claude Code, and
 Claude Desktop. It creates reviewable per-client settings, can safely merge an
 explicitly requested setting, and runs queued work through an independent
 worker. Start with:
@@ -320,3 +322,7 @@ To use an ordinary desktop Chrome UA on selected public pages and their robots c
 Entries match exact DNS hostnames on each redirect; include aliases separately. Internal sources, unselected hosts and browser subresources keep their existing headers. An optional `user_agent` accepts a standard desktop Chrome or Edge UA. The first available configuration wins: `SOURCELEDGER_REQUEST_PROFILE` (absolute file path), workspace file, then checkout file.
 
 Both the previous crawler identity and the browser identity must pass robots checks by default. To permit a parsed `Disallow` for one selected host, add an entry to `override_disallow_hosts` that names who approved it and why, and until when: `{"host":"shop.example.test","approved_by":"name","reason":"why","expires":"2026-12-31"}`. The exception applies through the `expires` date. An entry missing a field, with an empty or unreadable value, past its date, or written as a bare hostname is not applied, and robots.txt is enforced again; remove the entry to restore enforcement at once. The collector still retrieves robots.txt; access errors, domain/address restrictions and rate limits are unchanged. Crawl4AI jobs whose allowed domains include a selected host use the guarded Playwright renderer for per-hop checks. Changing this header does not establish that a request came from a human.
+
+## License
+
+MIT — see [LICENSE](LICENSE). Bundled third-party material under `docs/architecture/` keeps its own notices and licenses.
